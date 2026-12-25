@@ -1,0 +1,11 @@
+part,description,quantity,volume_cm3,infill,print_mass_g,cost_inr
+CMP-RIG-001B,Impeller,1,31.3,100%,37,561
+CMP-RIG-006,Nose plug,1,0.9,100%,1,15
+CMP-RIG-002B,Bellmouth,1,117.7,100%,137,2056
+CMP-RIG-003D,Stator mount for the RS2205,1,40.4,60%,46,693
+CMP-RIG-009,Pod tail cone,1,16.6,30%,16,245
+CMP-RIG-004A,Throttle cone,1,44.9,30%,41,614
+CMP-RIG-004B,Rear spider,1,9.6,60%,10,153
+CMP-RIG-007,Handwheel,1,13.9,40%,10,145
+CMP-RIG-008A,Saddle for the bellmouth,1,47.8,25%,27,408
+CMP-RIG-008B,Saddle for the duct,2,48.2,25%,55,822

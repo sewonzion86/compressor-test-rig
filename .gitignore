@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+rig_log.csv
+rig_plot.png
+alti.csv
+utube.csv
