@@ -1,4 +1,3 @@
-"""Checks of the logger's surge flag, without hardware."""
 import numpy as np
 
 import compressor_rig as rig

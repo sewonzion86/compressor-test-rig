@@ -1,4 +1,3 @@
-"""Time-stamp every line from the Nano for 100 s and save it as utube.csv."""
 import time
 import serial
 

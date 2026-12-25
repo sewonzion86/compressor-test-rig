@@ -1,4 +1,3 @@
-"""Mean and scatter of the gauge pressure in 2 s bins, from a file written by utube_log.py."""
 import numpy as np
 
 t, g, ambient = [], [], None
@@ -8,7 +7,7 @@ for line in open("utube.csv"):
         continue
     if p[1] == "AMBIENT":
         ambient = float(p[2])
-    elif p[1].isdigit():                                   # skips the PULSES,<n> lines
+    elif p[1].isdigit():
         t.append(float(p[0])); g.append(float(p[2]))
 t, g = np.array(t), np.array(g)
 print(f"ambient {ambient} Pa, {len(t)} samples, {t[0]:.1f}-{t[-1]:.1f} s")

@@ -1,18 +1,3 @@
-"""Compressor rig logger / plotter.
-
-Usage:
-    python compressor_rig.py                      # simulated 12,000 RPM throttle sweep
-    python compressor_rig.py --serial COM9        # real data from the Nano (Ctrl+C to stop)
-    python compressor_rig.py --serial COM9 --duration 30
-
-Serial contract (115200 baud):
-    AMBIENT,<absolute_pa>     first line after reset -> sets P_ATM
-    <rpm>,<gauge_pressure_pa> 50 Hz data lines; anything non-numeric is skipped
-
-Outputs: rig_log.csv and rig_plot.png in the current folder.
-PR = (P_atm + P_gauge) / P_atm.  Surge flag = rolling std of gauge pressure over
-WINDOW_S seconds above THRESHOLD_PA (both placeholders: tune on the real rig).
-"""
 import argparse
 import csv
 import sys
@@ -23,13 +8,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-P_ATM_DEFAULT = 96800.0   # Coimbatore (~411 m) rough value; replaced by the AMBIENT line
+P_ATM_DEFAULT = 96800.0
 WINDOW_S = 0.5
-THRESHOLD_PA = 150.0      # placeholder: set to ~4x the open-throttle baseline std
+THRESHOLD_PA = 150.0
 
 
 def simulate(rate_hz=50, duration=30.0, seed=1):
-    """12,000 RPM, throttle closing slowly; surge (large oscillation) after ~22 s."""
     rng = np.random.default_rng(seed)
     t = np.arange(0, duration, 1 / rate_hz)
     rpm = 12000 + rng.normal(0, 40, t.size)
@@ -40,10 +24,10 @@ def simulate(rate_hz=50, duration=30.0, seed=1):
 
 
 def read_serial(port, baud, duration):
-    import serial  # pyserial
+    import serial
     p_atm = None
     ts, rpms, gauges = [], [], []
-    with serial.Serial(port, baud, timeout=1) as s:      # opening the port resets the Nano
+    with serial.Serial(port, baud, timeout=1) as s:
         print(f"listening on {port} @ {baud} (rig OFF until the ambient line arrives)")
         t0 = None
         try:
