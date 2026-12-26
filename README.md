@@ -44,7 +44,11 @@ python compressor_rig.py                 # simulated throttle sweep, no hardware
 python compressor_rig.py --serial COM9   # real data from the Nano
 ```
 
-On the bench the pressure channel had a scatter of 2.4 Pa. The tests also found five faults, among them a speed input that picked up noise and counted pulses that were not there. The firmware now ignores short glitches on that line.
+The pressure sensor sits in an airtight pod with a hose barb, so that it reads the rig and not the room. The pod and the Arduino share one printed box.
+
+<img src="images/electronics.png" alt="Electronics box with the Arduino and the airtight sensor pod, lids lifted" width="460">
+
+On the bench the pressure channel had a scatter of 2.4 Pa. The log of that test is in `bench/rig_log.csv`. The tests also found five faults, among them a speed input that picked up noise and counted pulses that were not there. The firmware now ignores short glitches on that line.
 
 ## Files
 
@@ -52,11 +56,14 @@ On the bench the pressure channel had a scatter of 2.4 Pa. The tests also found 
 |---|---|
 | `firmware/rig_logger/rig_logger.ino` | Arduino sketch: pressure, speed, glitch filter |
 | `logger/compressor_rig.py` | Logger, pressure ratio, surge flag, plots |
-| `bench/` | Scripts for the drift test and the water-manometer test |
+| `bench/` | Scripts for the drift test and the water-manometer test, and the log of a real 8-second bench test without rotation |
+| `cad/` | Electronics box and sensor pod: STEP files, and the build123d script that makes them |
 | `parts/` | Printed parts with their mass and cost, and the parts to buy |
 | `reports/1-final-report.pdf` | Design, flow, strength and vibration, test plan |
 | `reports/2-detailed-design-rev-A.pdf` | The design before the analysis |
 | `reports/3-instrumentation-and-bench-tests.pdf` | Sensors, logger and bench tests |
+
+The SolidWorks model of the rig itself and the flow and stress cases are not in this repository. The first report describes them.
 
 ## Next steps
 
