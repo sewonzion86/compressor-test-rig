@@ -48,7 +48,7 @@ The pressure sensor sits in an airtight pod with a hose barb, so that it reads t
 
 <img src="images/electronics.png" alt="Electronics box with the Arduino and the airtight sensor pod, lids lifted" width="460">
 
-On the bench the pressure channel had a scatter of 2.4 Pa. The log of that test is in `bench/rig_log.csv`. The tests also found five faults, among them a speed input that picked up noise and counted pulses that were not there. The firmware now ignores short glitches on that line.
+On the bench the pressure channel had a scatter of 2.4 Pa. The log of that test is in `bench/bench_log.csv`. The tests also found five faults, among them a speed input that picked up noise and counted pulses that were not there. The firmware now ignores short glitches on that line.
 
 ## Files
 

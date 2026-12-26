@@ -24,7 +24,7 @@ def test_simulated_surge_is_flagged_after_22_seconds_and_not_before():
 
 
 def test_real_bench_log_has_the_reported_noise_and_rate():
-    log = np.genfromtxt(Path(__file__).resolve().parents[1] / "bench" / "rig_log.csv", delimiter=",", names=True)
+    log = np.genfromtxt(Path(__file__).resolve().parents[1] / "bench" / "bench_log.csv", delimiter=",", names=True)
     assert len(log) == 399
     assert abs(1 / np.diff(log["t_s"]).mean() - 49.7) < 0.1
     assert abs(log["gauge_pa"].std(ddof=1) - 2.44) < 0.01
